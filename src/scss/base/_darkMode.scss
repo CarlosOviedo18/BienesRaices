@@ -1,0 +1,11 @@
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+.dark-mode {
+    background-color: darken(v.$grisOscuro, 10%);
+    color: v.$blanco;
+
+    a { 
+        color: v.$blanco;
+    }
+}

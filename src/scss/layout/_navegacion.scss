@@ -1,0 +1,99 @@
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+
+.derecha{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    @include m.tablet {
+       align-items: flex-end;
+    }
+
+    .dark-mode-boton{
+        width: 3rem;
+        margin-bottom: 2rem;
+        margin-top: 3rem;
+        filter: invert(100%);
+
+        &:hover{
+            cursor: pointer;
+        }
+
+        @include m.tablet {
+            margin-top: 0;
+            margin-right: 2rem;
+        }
+    }
+}
+.barra img {
+    width: 300px;
+    height: auto;
+    margin: 1rem auto;
+}
+
+.barra {
+    display: flex;
+    flex-direction: column;
+    padding-top: 3rem;
+    align-items: center;
+
+    @include m.tablet {
+        flex-direction: row;
+        justify-content: space-between;
+          align-items: flex-end;
+    }
+}
+
+.navegacion {
+
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0.3s ease-in-out, opacity 0.5s linear;
+
+    a {
+        color: v.$blanco;
+        text-decoration: none;
+        font-size: 2.2rem;
+        display: block;
+        text-align: center;
+        padding-left: 1rem;
+    }
+
+    @include m.tablet {
+        display: flex;
+        align-items: center;
+        opacity: 1;
+        visibility: visible;
+
+        a {
+            margin-right: 2rem;
+            font-size: 1.8rem;
+
+            &:last-of-type {
+                margin-right: 0;
+            }
+        }
+    }
+}
+
+// Responsive menu
+.mobil-menu{
+
+    @include m.tablet {
+        display: none;
+    }
+
+
+    img{
+        width: 5rem;
+    }
+
+}
+
+.mostrar{
+    opacity: 1;
+   visibility: visible;
+}
+
